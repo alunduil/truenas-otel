@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2027 Alex Brandt <alunduil@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+
+# ".." keeps clippy's default list.
+doc-valid-idents = ["TrueNAS", "OTLP", ".."]

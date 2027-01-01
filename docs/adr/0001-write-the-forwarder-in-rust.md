@@ -35,7 +35,7 @@ client library, so it has to be settled before the first code lands.
   `opentelemetry-otlp` are at 0.33.1. A 0.x minor release may break
   the API.
 - `hs-opentelemetry-exporter-otlp` 1.0.0.0 on Hackage has span,
-  metric, and log exporters. It is community-maintained.
+  metric, and log exporters. It's community-maintained.
 - The official TrueNAS client,
   [`truenas_api_client`](https://github.com/truenas/api_client), is
   Python. It isn't on PyPI and ships no type information. Rust has
@@ -59,7 +59,7 @@ client library, so it has to be settled before the first code lands.
 
 ## Decision Outcome
 
-Chosen option: **Rust**, because it is the only option where both
+Chosen option: **Rust**, because it's the only option where both
 signals the forwarder sends are Stable, and it meets the checks
 requirement.
 
