@@ -83,7 +83,7 @@ repos:
         name: cargo clippy
         entry: cargo clippy --all-targets --locked -- -D warnings
         language: system
-        files: (\.rs|^Cargo\.(toml|lock)|^rust-toolchain\.toml)$
+        files: (\.rs|^Cargo\.(toml|lock)|^(rust-toolchain|clippy)\.toml)$
         pass_filenames: false
 
   # --strict also fails on deprecated fields. Without --no-global, the
