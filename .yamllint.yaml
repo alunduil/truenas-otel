@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2027 Alex Brandt <alunduil@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+---
+extends: relaxed
+
+rules:
+  line-length:
+    max: 120
+  truthy:
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1

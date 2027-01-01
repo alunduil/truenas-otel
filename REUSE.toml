@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2027 Alex Brandt <alunduil@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+# Our files that cannot carry an in-band header:
+# - LICENSE: holds the conventional text; REUSE reads LICENSES/MIT.txt.
+# - Cargo.lock: cargo rewrites it, dropping any header.
+# - JSON: no comment syntax.
+[[annotations]]
+path = ["LICENSE", "Cargo.lock", "**/*.json", "README.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2027 Alex Brandt <alunduil@gmail.com>"
+SPDX-License-Identifier = "MIT"
+
+# Vendored Vale packages keep their upstream holders and licences, one stanza
+# each, so a package under a new licence surfaces in review.
+
+[[annotations]]
+path = ".vale/styles/Microsoft/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2018-2019 Joseph Kato"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".vale/styles/proselint/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2019 errata.ai"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ".vale/styles/write-good/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2019 errata.ai"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".vale/styles/alex/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2020 errata.ai"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ".vale/styles/Readability/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2021 errata.ai"
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2027 Alex Brandt <alunduil@gmail.com>
+#
+# SPDX-License-Identifier: MIT
+---
+# Install: prek install
+
+# .vale/styles/ is vendored upstream content, so findings in it are not ours
+# to fix.
+exclude: ^\.vale/styles/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-case-conflict
+
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+      - id: check-json
+      - id: check-yaml
+
+  # yamllint's -d replaces config-file discovery, so passing a preset here
+  # would make .yamllint.yaml dead config.
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+
+  - repo: https://github.com/ComPWA/taplo-pre-commit
+    rev: v0.9.3
+    hooks:
+      - id: taplo-format
+      # Syntax only: taplo cannot parse the SchemaStore catalog that the
+      # default --default-schema-catalogs fetches (tamasfe/taplo#799).
+      - id: taplo-lint
+        args: []
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+        args: ["--fix"]
+
+  # Vale fails only on error-severity findings, so printing warnings here
+  # would be noise the hook never acts on.
+  - repo: https://github.com/errata-ai/vale
+    rev: v3.33.2
+    hooks:
+      - id: vale
+        args: [--minAlertLevel=error]
+
+  # Lints the whole tree, so one file without SPDX information fails every
+  # commit until it gains a header or a REUSE.toml annotation.
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: v6.3.0
+    hooks:
+      - id: reuse
+
+  # Cargo checks the whole crate, so it takes no file names. Pedantic lints
+  # stay at warn in Cargo.toml so a local build runs; -D warnings blocks on
+  # them here.
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --all-targets --locked -- -D warnings
+        language: system
+        files: (\.rs|^Cargo\.(toml|lock)|^(rust-toolchain|clippy)\.toml)$
+        pass_filenames: false
+
+  # --strict also fails on deprecated fields. Without --no-global, the
+  # validator reports repo-only fields as invalid global config.
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.57.0
+    hooks:
+      - id: renovate-config-validator
+        args: [--strict, --no-global]

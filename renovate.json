@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>alunduil/renovate-config:application",
+    "github>alunduil/renovate-config:automerge-minor"
+  ],
+  "packageRules": [
+    {
+      "description": "The OpenTelemetry crates are 0.x, so any update may break the API (ADR 0001)",
+      "matchDatasources": ["crate"],
+      "matchPackageNames": ["opentelemetry", "/^opentelemetry[-_]/"],
+      "automerge": false
+    }
+  ]
+}
